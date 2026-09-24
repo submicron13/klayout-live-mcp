@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<klayout-macro>
+  <description>KLayout Live MCP bridge</description>
+  <version>1.0</version>
+  <category>pymacros</category>
+  <prolog/>
+  <interpreter>python</interpreter>
+  <text><![CDATA[
+import pya
+import sys
+import traceback
+
+try:
+    from klayout_live_bridge.lifecycle import startup
+    startup(pya_module=pya)
+except Exception:
+    # Startup failures belong in the macro console, never a blocking dialog.
+    traceback.print_exc(file=sys.stderr)
+    window = pya.Application.instance().main_window()
+    if window is not None:
+        window.message("KLayout Live could not start; see the macro console.", 10000)
+  ]]></text>
+  <dialog>no</dialog>
+  <menu-path>macros_menu</menu-path>
+  <show-in-menu>false</show-in-menu>
+  <autorun>true</autorun>
+</klayout-macro>
